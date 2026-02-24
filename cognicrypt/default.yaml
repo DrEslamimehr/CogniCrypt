@@ -1,0 +1,62 @@
+# CogniCrypt Configuration
+# See cognicrypt/config.py for all available options.
+
+log_level: INFO
+device: cuda  # cpu | cuda
+output_dir: ./output
+checkpoint_dir: ./checkpoints
+
+concolic:
+  max_input_size: 4096
+  auto_load_libs: false
+  use_sim_procedures: true
+  exploration_budget: 10000
+  z3:
+    timeout_ms: 30000
+    unsat_core: true
+    parallel_enable: true
+    parallel_threads_max: 16
+
+classifier:
+  d_model: 512
+  n_heads: 8
+  n_layers: 6
+  d_ff: 2048
+  max_seq_len: 2048
+  dropout: 0.1
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  epochs: 50
+  warmup_steps: 1000
+  fp_weight: 5.0
+  fn_weight: 1.0
+  label_smoothing: 0.05
+  gradient_clip: 1.0
+  threshold: 0.5
+  feature_dim: 512
+
+llm:
+  backend: mock  # mock | gpt4 | claude3 | gemini15 | llama3 | mixtral
+  temperature: 0.1
+  max_tokens: 4096
+
+rl:
+  enabled: true
+  lightweight: true  # Set to false for full PPO (requires 4×A100)
+  reward_malicious: 1.0
+  penalty_benign: -0.1
+  lightweight_hidden_dim: 256
+  lightweight_lr: 0.001
+
+signatures:
+  dbscan_eps: 0.5
+  dbscan_min_pts: 5
+  embedding_dim: 128
+
+bus:
+  enabled: false  # Enable for distributed multi-process deployment
+  engine_endpoint: "tcp://127.0.0.1:5555"
+  classifier_endpoint: "tcp://127.0.0.1:5556"
+  rl_endpoint: "tcp://127.0.0.1:5557"
+  prioritizer_endpoint: "tcp://127.0.0.1:5558"

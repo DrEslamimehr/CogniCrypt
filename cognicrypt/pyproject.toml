@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "cognicrypt"
+version = "1.0.0"
+description = "CogniCrypt: Synergistic Directed Execution and LLM-Driven Analysis for Zero-Day AI-Generated Malware Detection"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "CogniCrypt Contributors"},
+]
+keywords = [
+    "malware-detection", "concolic-execution", "llm", "symbolic-execution",
+    "ai-generated-malware", "cybersecurity", "deep-learning", "zero-day",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core dependencies — Table 3
+dependencies = [
+    "angr>=9.2.100",
+    "z3-solver>=4.12.6",
+    "torch>=2.2.1",
+    "transformers>=4.38.2",
+    "scikit-learn>=1.4.1",
+    "pyzmq>=25.1.2",
+    "lief>=0.14.1",
+    "capstone>=5.0.1",
+    "networkx>=3.2.1",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8.3",
+]
+
+[project.optional-dependencies]
+# LLM API backends
+openai = ["openai>=1.12"]
+anthropic = ["anthropic>=0.18"]
+google = ["google-generativeai>=0.4"]
+# Full RL with PPO
+rl-full = ["trl>=0.7.11", "accelerate>=0.27", "bitsandbytes>=0.42"]
+# All LLM backends
+all-llms = [
+    "openai>=1.12",
+    "anthropic>=0.18",
+    "google-generativeai>=0.4",
+]
+# EMBER dataset support
+ember = ["ember>=0.1"]
+# Development
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.3",
+    "mypy>=1.8",
+]
+# Everything
+all = [
+    "cognicrypt[all-llms,rl-full,dev,ember]",
+]
+
+[project.scripts]
+cognicrypt = "cognicrypt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cognicrypt/cognicrypt"
+Documentation = "https://github.com/cognicrypt/cognicrypt#readme"
+Repository = "https://github.com/cognicrypt/cognicrypt"
+Issues = "https://github.com/cognicrypt/cognicrypt/issues"
+
+[tool.setuptools.packages.find]
+include = ["cognicrypt*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

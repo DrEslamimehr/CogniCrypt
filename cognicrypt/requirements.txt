@@ -1,0 +1,26 @@
+# CogniCrypt Core Dependencies — Table 3 of the paper
+# Install: pip install -r requirements.txt
+
+# Concolic Execution
+angr>=9.2.100
+z3-solver>=4.12.6
+
+# Deep Learning
+torch>=2.2.1
+transformers>=4.38.2
+
+# ML & Data
+scikit-learn>=1.4.1
+numpy>=1.26
+matplotlib>=3.8.3
+
+# Message Bus
+pyzmq>=25.1.2
+
+# Binary Analysis
+lief>=0.14.1
+capstone>=5.0.1
+networkx>=3.2.1
+
+# Config
+pyyaml>=6.0

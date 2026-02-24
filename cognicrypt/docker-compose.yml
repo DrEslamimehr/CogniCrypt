@@ -1,0 +1,60 @@
+# CogniCrypt Docker Compose
+# Full distributed stack with ZeroMQ message bus
+#
+# Usage:
+#   docker compose up                   # Start all services
+#   docker compose run cognicrypt detect /data/sample.exe
+#   docker compose run cognicrypt train
+
+services:
+  cognicrypt:
+    build: .
+    container_name: cognicrypt-main
+    volumes:
+      - ./data:/data
+      - ./output:/app/output
+      - ./checkpoints:/app/checkpoints
+      - ./configs:/app/configs
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - HF_TOKEN=${HF_TOKEN:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - cognicrypt-net
+    depends_on:
+      - messagebus
+
+  messagebus:
+    image: zeromq/zeromq:latest
+    container_name: cognicrypt-zmq
+    ports:
+      - "5555:5555"
+      - "5556:5556"
+      - "5557:5557"
+      - "5558:5558"
+    networks:
+      - cognicrypt-net
+
+  # Lightweight mode: CPU-only, mock LLM, no ZeroMQ
+  cognicrypt-lite:
+    build: .
+    container_name: cognicrypt-lite
+    profiles:
+      - lite
+    volumes:
+      - ./data:/data
+      - ./output:/app/output
+    entrypoint: ["cognicrypt"]
+    command: ["info"]
+
+networks:
+  cognicrypt-net:
+    driver: bridge
